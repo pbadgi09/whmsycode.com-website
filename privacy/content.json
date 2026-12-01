@@ -1,0 +1,36 @@
+{
+  "supportEmail": "hello@whmsycode.com",
+  "privacy": {
+    "updated": "December 1, 2026",
+    "sections": [
+      {
+        "heading": "The short version",
+        "body": "Edit●r — Video Compressor does not collect, store, or share any personal data. Everything the app does happens on your device."
+      },
+      {
+        "heading": "No data collection",
+        "body": "The app collects no personal information. There are no analytics, no advertising networks, no tracking technologies, and no user accounts. We operate no servers that receive your data."
+      },
+      {
+        "heading": "On-device processing",
+        "body": "All video compression happens entirely on your device. Your videos are never uploaded to us or to any third party. Compressed copies are saved back to your own photo library."
+      },
+      {
+        "heading": "Photo library access",
+        "body": "The app asks for access to your photo library solely so you can browse, select, and save videos on your device. This access is used only locally, and the content is never sent anywhere."
+      },
+      {
+        "heading": "Your control",
+        "body": "Your original videos are never modified or deleted without an explicit action you take in the app. You can revoke photo library access at any time in the iOS Settings app."
+      },
+      {
+        "heading": "Children's privacy",
+        "body": "The app collects no data from anyone, including children under the age of 13."
+      },
+      {
+        "heading": "Changes to this policy",
+        "body": "If this policy ever changes, the updated version will be posted on this page with a new date shown above."
+      }
+    ]
+  }
+}

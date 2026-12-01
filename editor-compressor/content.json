@@ -1,0 +1,32 @@
+{
+  "title": "Edit●r — Video Compressor",
+  "eyebrow": "iOS · Photo & Video",
+  "heroTitleLine1": "Shrink videos,",
+  "heroTitleLine2": "keep the quality.",
+  "subtitle": "Compress any video to the exact size you want — right on your iPhone. Preview before you save, choose H.264 or HEVC, and your originals are always left untouched.",
+  "appStoreUrl": "https://apps.apple.com/app/id6809229348",
+  "heroImage": "/assets/img/editor-compressor/shot-compress.png",
+  "supportEmail": "hello@whmsycode.com",
+  "features": [
+    {
+      "icon": "",
+      "title": "Pick your size",
+      "description": "Drag one tactile slider to set exactly how small you want your video, with a live size estimate."
+    },
+    {
+      "icon": "",
+      "title": "Preview before you save",
+      "description": "Generate a quick preview of the compressed result so you know it looks right before you commit."
+    },
+    {
+      "icon": "",
+      "title": "H.264 or HEVC",
+      "description": "Standard for maximum compatibility, or Efficient for smaller files at the same quality — including HD, 4K, and 10-bit."
+    },
+    {
+      "icon": "",
+      "title": "Private & on-device",
+      "description": "All compression happens on your iPhone. Nothing is uploaded, no tracking, and your originals are never modified."
+    }
+  ]
+}

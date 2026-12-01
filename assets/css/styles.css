@@ -511,6 +511,25 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   box-shadow: none;
 }
 
+/* ---------- App page screenshot strip (horizontal, App Store-style) ---------- */
+.screenshot-strip {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.screenshot-strip img {
+  flex: 0 0 auto;
+  width: clamp(190px, 44vw, 250px);
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 45px -24px rgba(0, 0, 0, 0.6);
+  scroll-snap-align: start;
+}
+
 /* ---------- Content page (terms/privacy) ---------- */
 .content-page {
   padding: var(--space-5) 0 var(--space-6);

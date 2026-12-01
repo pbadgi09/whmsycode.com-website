@@ -1,30 +1,33 @@
 {
-  "favicon" : "\/assets\/img\/favicon.png",
+  "favicon" : "/assets/img/favicon.png",
   "footerCopyright" : "© 2026 WHMSYCODE. All rights reserved.",
   "hero" : {
-    "eyebrow" : "Indie app developer",
+    "eyebrow" : "Indie app studio",
     "headlineLine1" : "Small apps.",
     "headlineLine2" : "Big focus.",
-    "subtitle" : "WHMSYCODE is a one-person “team” building simple, useful apps for iOS and Android. No bloat, no ads, no dark patterns — just tools that do one thing well."
+    "subtitle" : "WHMSYCODE is a one-person studio building simple, useful apps for iOS and Android. No bloat, no ads, no dark patterns — just tools that do one thing well."
   },
-  "heroImage" : "\/assets\/img\/editor-compressor\/hero-16x9.png",
+  "heroImage" : "/assets/img/editor-compressor/hero-16x9.png",
   "navBrand" : "WHMSYCODE",
-  "ogImage" : "\/assets\/img\/og-default.png",
+  "ogImage" : "/assets/img/og-default.png",
   "supportEmail" : "hello@whmsycode.com",
+  "whyUsTitle" : "Why WHMSYCODE",
+  "whyUsIntro" : "A few principles behind every app we ship.",
+  "appsIntro" : "Small, focused tools — each one does a single job well.",
   "whyUs" : [
     {
       "description" : "No tracking, no ad networks, no data you didn't ask to share. What happens on your device stays on your device.",
-      "icon" : "",
+      "icon" : "/assets/img/why-privacy.svg",
       "title" : "Privacy by default"
     },
     {
       "description" : "Every app is built and maintained by one person, not a growth team — small enough to actually get better over time.",
-      "icon" : "",
+      "icon" : "/assets/img/why-care.svg",
       "title" : "Made with care"
     },
     {
       "description" : "No subscriptions you forgot about, no dark patterns nudging you into upsells. Just tools that do one thing well.",
-      "icon" : "",
+      "icon" : "/assets/img/why-nobloat.svg",
       "title" : "No bloat, ever"
     }
   ]

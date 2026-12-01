@@ -133,6 +133,8 @@ export async function renderHome() {
     setText("hero-subtitle", site.hero?.subtitle);
     setSrc("hero-image", site.heroImage, "WHMSYCODE");
     setText("why-us-title", site.whyUsTitle);
+    setText("why-us-intro", site.whyUsIntro);
+    setText("apps-intro", site.appsIntro);
 
     const whyUsSection = document.getElementById("why-us-section");
     const whyUsGrid = document.getElementById("why-us-grid");
@@ -179,14 +181,49 @@ export async function renderHome() {
       const icon = isImage
         ? iconMarkup(app.icon)
         : escapeHTML(app.icon || (app.title || "").slice(0, 2).toUpperCase());
+      const meta = app.meta ? `<span class="app-card-meta">${escapeHTML(app.meta)}</span>` : "";
       return `
-      <a class="app-card reveal" href="/${slug}">
-        <div class="app-card-icon${isImage ? " app-card-icon--image" : ""}" aria-hidden="true">${icon}</div>
+      <a class="app-card app-card--app reveal" href="/${slug}">
+        <div class="app-card-head">
+          <div class="app-card-icon${isImage ? " app-card-icon--image" : ""}" aria-hidden="true">${icon}</div>
+          ${meta}
+        </div>
         <h3 class="app-card-title">${escapeHTML(app.title)}</h3>
         <p class="app-card-desc">${escapeHTML(app.tagline)}</p>
+        <span class="app-card-cta">View app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
       </a>`;
     })
     .join("");
+
+  // Hero rotator: with 2+ app banners, crossfade through them in the hero frame.
+  // (With 0 or 1 banner, the static site.heroImage set above is left as-is.)
+  const banners = apps.map((a) => a.banner).filter(Boolean);
+  if (banners.length >= 2) buildHeroRotator(banners);
+}
+
+/** Crossfade the homepage hero through a set of app banners. Guarded by
+ *  prefers-reduced-motion (shows the first banner statically when reduced). */
+function buildHeroRotator(banners) {
+  const img = document.getElementById("hero-image");
+  const frame = img == null ? null : img.parentElement;
+  if (frame == null) return;
+  frame.classList.add("hero-rotator");
+  frame.innerHTML = banners
+    .map(
+      (src, i) =>
+        `<img class="hero-rotator-img${i === 0 ? " is-active" : ""}" src="${escapeHTML(src)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`
+    )
+    .join("");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const slides = frame.querySelectorAll(".hero-rotator-img");
+  let i = 0;
+  setInterval(() => {
+    slides[i].classList.remove("is-active");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("is-active");
+  }, 4500);
 }
 
 /** App page (hero + features): fetch ./content.json relative to the current page. */
@@ -247,6 +284,21 @@ export async function renderApp() {
       )
       .join("");
   }
+
+  // Screenshot strip — data-driven so the app page's HTML stays a pure, reusable
+  // template (every app differs only by its content.json).
+  const strip = document.getElementById("screenshot-strip");
+  if (strip != null && Array.isArray(content.screenshots)) {
+    strip.innerHTML = content.screenshots
+      .map(
+        (s) =>
+          `<img class="reveal" src="${escapeHTML(s.src)}" alt="${escapeHTML(s.alt || content.title)}" loading="lazy" onerror="this.remove()">`
+      )
+      .join("");
+  }
+
+  // Link the app's own privacy policy (e.g. /<slug>/privacy) where the page asks for it.
+  if (content.privacyUrl != null) setHref("app-privacy-link", content.privacyUrl);
 }
 
 /** Legal pages (terms/privacy): fetch ./content.json and render the matching section. */

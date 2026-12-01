@@ -2,6 +2,8 @@
   {
     "slug": "editor-compressor",
     "icon": "/assets/img/editor-compressor/icon.png",
+    "banner": "/assets/img/editor-compressor/hero-16x9.png",
+    "meta": "iOS · Photo & Video",
     "title": "Edit●r — Video Compressor",
     "tagline": "Shrink videos to any size, right on your iPhone — private and on-device."
   }

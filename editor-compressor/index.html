@@ -75,13 +75,9 @@
       </section>
 
       <section class="container section-media">
-        <div class="screenshot-strip" data-reveal-stagger>
-          <img class="reveal" src="/assets/img/editor-compressor/shot-home.png" alt="Browse your videos" width="640" height="1388" loading="lazy">
-          <img class="reveal" src="/assets/img/editor-compressor/shot-compress.png" alt="Pick your target size" width="640" height="1388" loading="lazy">
-          <img class="reveal" src="/assets/img/editor-compressor/shot-done.png" alt="See how much space you saved" width="640" height="1388" loading="lazy">
-          <img class="reveal" src="/assets/img/editor-compressor/shot-settings.png" alt="Compression settings" width="640" height="1388" loading="lazy">
-          <img class="reveal" src="/assets/img/editor-compressor/shot-onboarding.png" alt="Big videos, tiny files" width="640" height="1388" loading="lazy">
-        </div>
+        <!-- Filled from content.json's "screenshots" by renderApp — keeps this
+             page a reusable template (apps differ only by their content.json). -->
+        <div class="screenshot-strip" id="screenshot-strip" data-reveal-stagger></div>
       </section>
 
       <section class="container section" id="features-section">
@@ -110,7 +106,7 @@
       <div class="footer-inner">
         <p class="footer-copy" data-footer-copyright>&copy; 2026 WHMSYCODE. All rights reserved.</p>
         <div class="footer-links">
-          <a href="/privacy">Privacy</a>
+          <a id="app-privacy-link" href="/privacy">Privacy</a>
           <a href="mailto:hello@whmsycode.com" data-support-email>
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             Contact

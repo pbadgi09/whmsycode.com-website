@@ -424,6 +424,14 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   margin-bottom: var(--space-4);
 }
+/* Short subtitle under a section heading — pulled up so it reads as a pair
+   with the heading rather than floating halfway to the grid below. */
+.section-intro {
+  margin: calc(-1 * var(--space-3)) 0 var(--space-4);
+  max-width: 56ch;
+  font-size: 1.05rem;
+  color: var(--color-text-dim);
+}
 
 /* ---------- App cards / feature cards ---------- */
 .app-grid {
@@ -494,6 +502,66 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   font-size: 0.95rem;
 }
 
+/* ---------- Homepage app cards (richer than plain feature cards) ---------- */
+.app-card--app {
+  display: flex;
+  flex-direction: column;
+}
+.app-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.app-card--app .app-card-icon {
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  margin-bottom: 0;
+}
+.app-card-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.7rem;
+  white-space: nowrap;
+}
+.app-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.app-card-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s var(--ease-out);
+}
+.app-card--app:hover .app-card-cta svg { transform: translateX(3px); }
+
+/* ---------- Homepage hero rotator (2+ app banners crossfading) ---------- */
+.hero-rotator { position: relative; }
+.hero-rotator .hero-rotator-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+.hero-rotator .hero-rotator-img.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotator .hero-rotator-img { transition: none; }
+}
+
 /* ---------- Loading skeleton ---------- */
 .skeleton-card {
   height: 180px;
@@ -531,11 +599,16 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   padding-bottom: var(--space-2);
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  /* Scroll stays, scrollbar hides — cleaner on desktop, native-feeling on touch. */
+  scrollbar-width: none;
 }
+.screenshot-strip::-webkit-scrollbar { display: none; }
 .screenshot-strip img {
   flex: 0 0 auto;
   width: clamp(190px, 44vw, 250px);
   height: auto;
+  aspect-ratio: 1206 / 2622; /* reserve space so the strip doesn't jump as shots load */
+  object-fit: cover;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   box-shadow: 0 20px 45px -24px rgba(0, 0, 0, 0.6);

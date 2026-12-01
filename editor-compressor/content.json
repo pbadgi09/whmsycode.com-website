@@ -7,6 +7,14 @@
   "appStoreUrl": "https://apps.apple.com/app/id6809229348",
   "heroImage": "/assets/img/editor-compressor/shot-compress.png",
   "supportEmail": "hello@whmsycode.com",
+  "privacyUrl": "/editor-compressor/privacy",
+  "screenshots": [
+    { "src": "/assets/img/editor-compressor/shot-home.png", "alt": "Browse your videos" },
+    { "src": "/assets/img/editor-compressor/shot-compress.png", "alt": "Pick your target size" },
+    { "src": "/assets/img/editor-compressor/shot-done.png", "alt": "See how much space you saved" },
+    { "src": "/assets/img/editor-compressor/shot-settings.png", "alt": "Compression settings" },
+    { "src": "/assets/img/editor-compressor/shot-onboarding.png", "alt": "Big videos, tiny files" }
+  ],
   "features": [
     {
       "icon": "",

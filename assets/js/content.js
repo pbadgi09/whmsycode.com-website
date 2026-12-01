@@ -173,10 +173,15 @@ export async function renderHome() {
   grid.innerHTML = apps
     .map((app) => {
       const slug = encodeURIComponent(app.slug || "");
-      const icon = escapeHTML(app.icon || (app.title || "").slice(0, 2).toUpperCase());
+      // An icon value that looks like an image path renders as an <img> (same
+      // as the feature/why-card icons); anything else is short text/initials.
+      const isImage = typeof app.icon === "string" && /\.(png|jpe?g|svg|webp|gif)$/i.test(app.icon);
+      const icon = isImage
+        ? iconMarkup(app.icon)
+        : escapeHTML(app.icon || (app.title || "").slice(0, 2).toUpperCase());
       return `
       <a class="app-card reveal" href="/${slug}">
-        <div class="app-card-icon" aria-hidden="true">${icon}</div>
+        <div class="app-card-icon${isImage ? " app-card-icon--image" : ""}" aria-hidden="true">${icon}</div>
         <h3 class="app-card-title">${escapeHTML(app.title)}</h3>
         <p class="app-card-desc">${escapeHTML(app.tagline)}</p>
       </a>`;

@@ -1,7 +1,7 @@
 [
   {
     "slug": "editor-compressor",
-    "icon": "C",
+    "icon": "/assets/img/editor-compressor/icon.png",
     "title": "Edit●r — Video Compressor",
     "tagline": "Shrink videos to any size, right on your iPhone — private and on-device."
   }

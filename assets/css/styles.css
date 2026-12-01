@@ -467,6 +467,18 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   height: 28px;
   object-fit: contain;
 }
+/* App-card icons set to an image path (e.g. a real app icon) fill the whole
+   48px tile instead of sitting small like the contain-fit feature icons. */
+.app-card-icon--image {
+  background: none;
+  overflow: hidden;
+}
+.app-card-icon--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
 .app-card-title {
   font-family: var(--font-display);
   font-weight: 700;

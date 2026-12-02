@@ -247,6 +247,12 @@ export async function renderApp() {
   setHref("store-apple", content.appStoreUrl);
   setHref("store-google", content.googlePlayUrl);
   setHref("nav-download", preferredStoreUrl(content));
+  // Hide a store icon that has no real URL, so a scaffolded page carrying both
+  // icons doesn't show a dead link for a store the app isn't on.
+  for (const [id, url] of [["store-apple", content.appStoreUrl], ["store-google", content.googlePlayUrl]]) {
+    const el = document.getElementById(id);
+    if (el != null) el.style.display = (!url || url === "#") ? "none" : "";
+  }
   setSrc("hero-phone-img", content.heroImage, `${content.title} app mockup`);
   setSrc("hero-16x9-img", content.sixteenNineImage, `${content.title} screenshot`);
 
@@ -290,10 +296,12 @@ export async function renderApp() {
   const strip = document.getElementById("screenshot-strip");
   if (strip != null && Array.isArray(content.screenshots)) {
     strip.innerHTML = content.screenshots
-      .map(
-        (s) =>
-          `<img class="reveal" src="${escapeHTML(s.src)}" alt="${escapeHTML(s.alt || content.title)}" loading="lazy" onerror="this.remove()">`
-      )
+      .map((s) => {
+        // Items may be a plain path string or a { src, alt } object.
+        const src = typeof s === "string" ? s : s.src;
+        const alt = typeof s === "string" ? content.title : (s.alt || content.title);
+        return `<img class="reveal" src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" loading="lazy" onerror="this.remove()">`;
+      })
       .join("");
   }
 

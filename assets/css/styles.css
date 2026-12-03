@@ -407,6 +407,20 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
   box-shadow: 0 0 10px 2px var(--color-accent-glow);
 }
 
+/* Optional app logo above the eyebrow — app-icon squircle. renderApp unhides
+   it only when content.json sets a logo (a display rule would otherwise
+   override the [hidden] attribute's UA display:none). */
+.hero-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  margin-bottom: var(--space-3);
+}
+.hero-logo[hidden] { display: none; }
+
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;

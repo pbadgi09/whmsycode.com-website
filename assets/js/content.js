@@ -245,6 +245,20 @@ export async function renderApp() {
     return;
   }
 
+  // Optional app logo above the eyebrow — kept hidden (its HTML carries the
+  // `hidden` attribute) unless this app sets one, so a logo-less app shows no
+  // empty box.
+  const heroLogo = document.getElementById("hero-logo");
+  if (heroLogo != null) {
+    if (content.logo) {
+      heroLogo.setAttribute("src", content.logo);
+      heroLogo.setAttribute("alt", `${content.title} logo`);
+      heroLogo.hidden = false;
+    } else {
+      heroLogo.hidden = true;
+    }
+  }
+
   setText("hero-eyebrow", content.eyebrow);
   setText("hero-title-line1", content.heroTitleLine1);
   setText("hero-title-line2", content.heroTitleLine2);

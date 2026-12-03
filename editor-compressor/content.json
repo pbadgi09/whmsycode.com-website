@@ -35,8 +35,8 @@
   "heroImage" : "\/assets\/img\/editor-compressor\/shot-compress.png",
   "heroTitleLine1" : "Shrink videos,",
   "heroTitleLine2" : "keep the quality & always free.",
-  "howItWorksUrl" : "",
-  "logo" : "",
+  "howItWorksUrl" : "\/editor-compressor\/how-it-works.md",
+  "logo" : "\/assets\/img\/editor-compressor\/icon.png",
   "ogImage" : "",
   "privacyUrl" : "\/editor-compressor\/privacy",
   "screenshots" : [

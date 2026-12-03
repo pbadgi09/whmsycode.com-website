@@ -1,7 +1,11 @@
 {
   "appStoreUrl" : "https:\/\/apps.apple.com\/us\/app\/editor-compressor\/id6809229348",
   "credits" : [
-
+    {
+      "href" : "",
+      "name" : "Alex Ozeran",
+      "prefix" : "Logo:"
+    }
   ],
   "eyebrow" : "iOS · Photo & Video",
   "features" : [

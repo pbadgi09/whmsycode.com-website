@@ -54,16 +54,21 @@ function setSrc(id, value, alt) {
   if (alt != null) el.setAttribute("alt", alt);
 }
 
-// The nav's single "Download" CTA has to pick one store link — defaulting
-// it to appStoreUrl unconditionally would silently send Android visitors to
-// an iOS link. A simple UA check is enough here (this only decides which of
-// two already-public store links a button points at, not anything
-// security- or correctness-sensitive enough to need a real feature-detection
-// library).
-function preferredStoreUrl(content) {
-  const isAndroid = /Android/i.test(navigator.userAgent || "");
-  if (isAndroid && content.googlePlayUrl) return content.googlePlayUrl;
-  return content.appStoreUrl;
+// A store/download link counts as "present" only when it's a real URL —
+// an empty string or the "#" placeholder (what a freshly scaffolded app
+// page carries) means "not on this store yet", so its CTA is omitted.
+function hasLink(url) {
+  return typeof url === "string" && url.trim() !== "" && url.trim() !== "#";
+}
+
+// Links in content come from the admin app / content.json (trusted authoring,
+// not visitor input), but we still only let through schemes that make sense
+// for a page link so a typo'd/odd value can't become e.g. a javascript: URL.
+function safeHref(url) {
+  const value = String(url ?? "").trim();
+  if (/^(https?:|mailto:)/i.test(value)) return value;
+  if (value.startsWith("/") || value.startsWith("#")) return value;
+  return "";
 }
 
 // Creates the <script type="application/ld+json"> tag on first use if the
@@ -244,15 +249,35 @@ export async function renderApp() {
   setText("hero-title-line1", content.heroTitleLine1);
   setText("hero-title-line2", content.heroTitleLine2);
   setText("hero-subtitle", content.subtitle);
-  setHref("store-apple", content.appStoreUrl);
-  setHref("store-google", content.googlePlayUrl);
-  setHref("nav-download", preferredStoreUrl(content));
-  // Hide a store icon that has no real URL, so a scaffolded page carrying both
-  // icons doesn't show a dead link for a store the app isn't on.
-  for (const [id, url] of [["store-apple", content.appStoreUrl], ["store-google", content.googlePlayUrl]]) {
-    const el = document.getElementById(id);
-    if (el != null) el.style.display = (!url || url === "#") ? "none" : "";
+  // Download CTAs are fully data-driven: an official App Store / Google Play
+  // badge for each store the app is actually on, plus a "View on GitHub" pill
+  // when a repo link is given. A store with no real URL (empty or the "#"
+  // placeholder a scaffolded page carries) contributes no CTA — so a not-yet-
+  // released app simply shows nothing here rather than a dead link or badge.
+  const storeBadges = document.getElementById("store-badges");
+  if (storeBadges != null) {
+    const ctas = [];
+    if (hasLink(content.appStoreUrl)) {
+      ctas.push(
+        `<a class="store-badge" href="${escapeHTML(safeHref(content.appStoreUrl))}" aria-label="Download on the App Store"><img src="/assets/img/badge-appstore.svg" alt="Download on the App Store" width="135" height="40"></a>`
+      );
+    }
+    if (hasLink(content.googlePlayUrl)) {
+      ctas.push(
+        `<a class="store-badge" href="${escapeHTML(safeHref(content.googlePlayUrl))}" aria-label="Get it on Google Play"><img src="/assets/img/badge-googleplay.svg" alt="Get it on Google Play" width="135" height="40"></a>`
+      );
+    }
+    if (hasLink(content.githubUrl)) {
+      ctas.push(
+        `<a class="btn-github" href="${escapeHTML(safeHref(content.githubUrl))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.6 8.21 11.16.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.37-1.33-1.74-1.33-1.74-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.22 1.84 1.22 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.23-3.17-.12-.3-.53-1.52.12-3.16 0 0 1-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.28-1.53 3.29-1.21 3.29-1.21.65 1.64.24 2.86.12 3.16.77.83 1.23 1.88 1.23 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .31.21.68.82.56A12.01 12.01 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg>View on GitHub</a>`
+      );
+    }
+    storeBadges.innerHTML = ctas.join("");
   }
+
+  setupHowItWorks(content.howItWorksUrl);
+  renderCredits(content.credits);
+
   setSrc("hero-phone-img", content.heroImage, `${content.title} app mockup`);
   setSrc("hero-16x9-img", content.sixteenNineImage, `${content.title} screenshot`);
 
@@ -307,6 +332,177 @@ export async function renderApp() {
 
   // Link the app's own privacy policy (e.g. /<slug>/privacy) where the page asks for it.
   if (content.privacyUrl != null) setHref("app-privacy-link", content.privacyUrl);
+}
+
+/**
+ * "How it works": an optional, collapsible section whose body is a Markdown
+ * file uploaded per app (content.howItWorksUrl, e.g. /<slug>/how-it-works.md).
+ * The toggle stays hidden unless a file is set; the Markdown is fetched lazily
+ * on first expand (one request, cached in `loaded`) so pages without the
+ * section pay nothing. The section's open/closed state is a single `is-open`
+ * class — the smooth height animation is pure CSS (see styles.css).
+ */
+function setupHowItWorks(url) {
+  const toggle = document.getElementById("how-it-works-toggle");
+  const section = document.getElementById("how-it-works");
+  const body = document.getElementById("how-it-works-content");
+  if (toggle == null || section == null || body == null) return;
+  if (!url) return; // leave the toggle hidden; section stays collapsed/empty
+
+  toggle.hidden = false;
+  let loaded = false;
+  toggle.addEventListener("click", async () => {
+    const open = section.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    section.setAttribute("aria-hidden", String(!open));
+    if (!open || loaded) return;
+    loaded = true;
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+      body.innerHTML = renderMarkdown(await res.text());
+    } catch (err) {
+      console.error(err);
+      body.innerHTML = `<p>Couldn't load this section right now.</p>`;
+      loaded = false; // allow a retry on the next open
+    }
+  });
+}
+
+/**
+ * Credits: an optional list of "<prefix> <linked name>" lines (e.g.
+ * "Logo by: Person A"). Like the Features/Why sections, an empty list is a
+ * supported state — hide the whole section rather than show an empty heading.
+ */
+function renderCredits(credits) {
+  const section = document.getElementById("credits-section");
+  const list = document.getElementById("credits-list");
+  if (list == null) return;
+  const items = Array.isArray(credits) ? credits.filter((c) => c && (c.name || c.prefix)) : [];
+  if (section != null) section.style.display = items.length ? "" : "none";
+  list.innerHTML = items
+    .map((c) => {
+      const prefix = c.prefix ? `<span class="credit-prefix">${escapeHTML(c.prefix)}</span> ` : "";
+      const href = safeHref(c.href);
+      const name = href
+        ? `<a class="credit-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.name)}</a>`
+        : `<span class="credit-name">${escapeHTML(c.name)}</span>`;
+      return `<li class="credit">${prefix}${name}</li>`;
+    })
+    .join("");
+}
+
+/**
+ * Tiny, zero-dependency Markdown → HTML renderer for the "How it works"
+ * section. Deliberately small and conservative: fenced code blocks are pulled
+ * out first (so their contents are never treated as Markdown), everything is
+ * HTML-escaped via escapeHTML(), then a fixed set of block/inline rules runs
+ * and only ever emits a known, safe set of tags. image src / link href are
+ * passed through safeHref() so only sane schemes get through. This is not a
+ * full CommonMark implementation — just headings, bold/italic, lists, links,
+ * images, inline + fenced code, rules, and paragraphs, which is all the
+ * admin-authored docs need.
+ */
+export function renderMarkdown(md) {
+  const source = String(md ?? "").replace(/\r\n?/g, "\n");
+
+  // 1. Extract fenced code blocks first, leaving a placeholder behind so the
+  //    inline/block passes below never touch code contents.
+  const codeBlocks = [];
+  const withoutCode = source.replace(/```[^\n]*\n([\s\S]*?)```/g, (_, code) => {
+    codeBlocks.push(code.replace(/\n$/, ""));
+    return ` CODE${codeBlocks.length - 1} `;
+  });
+
+  const inline = (text) =>
+    escapeHTML(text)
+      // images before links (both use the (...) syntax)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => {
+        const safe = safeHref(src);
+        return safe ? `<img src="${safe}" alt="${alt}" loading="lazy">` : alt;
+      })
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
+        const safe = safeHref(href);
+        return safe
+          ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`
+          : label;
+      })
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+      .replace(/_([^_]+)_/g, "<em>$1</em>");
+
+  const lines = withoutCode.split("\n");
+  const html = [];
+  let listType = null; // "ul" | "ol" | null
+  let para = [];
+
+  const flushPara = () => {
+    if (para.length) {
+      html.push(`<p>${inline(para.join(" "))}</p>`);
+      para = [];
+    }
+  };
+  const closeList = () => {
+    if (listType) {
+      html.push(`</${listType}>`);
+      listType = null;
+    }
+  };
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+
+    const codeMatch = line.match(/^ CODE(\d+) $/);
+    if (codeMatch) {
+      flushPara();
+      closeList();
+      html.push(`<pre><code>${escapeHTML(codeBlocks[Number(codeMatch[1])])}</code></pre>`);
+      continue;
+    }
+
+    if (line.trim() === "") {
+      flushPara();
+      closeList();
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      flushPara();
+      closeList();
+      const level = heading[1].length;
+      html.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
+      flushPara();
+      closeList();
+      html.push("<hr>");
+      continue;
+    }
+
+    const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+    const ol = line.match(/^\s*\d+\.\s+(.*)$/);
+    if (ul || ol) {
+      flushPara();
+      const wanted = ul ? "ul" : "ol";
+      if (listType !== wanted) {
+        closeList();
+        html.push(`<${wanted}>`);
+        listType = wanted;
+      }
+      html.push(`<li>${inline((ul || ol)[1])}</li>`);
+      continue;
+    }
+
+    closeList();
+    para.push(line.trim());
+  }
+  flushPara();
+  closeList();
+  return html.join("\n");
 }
 
 /** Legal pages (terms/privacy): fetch ./content.json and render the matching section. */

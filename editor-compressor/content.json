@@ -1,5 +1,8 @@
 {
   "appStoreUrl" : "https:\/\/apps.apple.com\/us\/app\/editor-compressor\/id6809229348",
+  "credits" : [
+
+  ],
   "eyebrow" : "iOS · Photo & Video",
   "features" : [
     {
@@ -23,10 +26,12 @@
       "title" : "Private & on-device"
     }
   ],
+  "githubUrl" : "",
   "googlePlayUrl" : "",
   "heroImage" : "\/assets\/img\/editor-compressor\/shot-compress.png",
   "heroTitleLine1" : "Shrink videos,",
   "heroTitleLine2" : "keep the quality & always free.",
+  "howItWorksUrl" : "",
   "ogImage" : "",
   "privacyUrl" : "\/editor-compressor\/privacy",
   "screenshots" : [

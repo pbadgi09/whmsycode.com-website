@@ -207,35 +207,173 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
 }
 .btn-secondary:active { transform: translateY(-1px) scale(0.97); }
 
-/* ---------- Store icon buttons (circular, replaces wide badges) ---------- */
+/* ---------- Store badges + download CTAs ---------- */
+/* Official App Store / Google Play badges (SVG) plus a matched "View on
+   GitHub" pill. All rendered data-driven by renderApp — only the stores an
+   app is actually on appear. */
 .store-badges {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
 }
-.store-icon {
+.store-badge {
+  display: inline-flex;
+  border-radius: 9px;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.store-badge img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+.store-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+}
+.btn-github {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  gap: 0.55rem;
+  height: 48px;
+  padding: 0 1.2rem;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
   border: 1px solid var(--color-border-strong);
-  background: color-mix(in srgb, var(--color-text) 4%, transparent);
   color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
   transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.store-icon:hover {
+.btn-github svg { width: 20px; height: 20px; }
+.btn-github:hover {
   border-color: var(--color-accent-dim);
   color: var(--color-accent);
   transform: translateY(-2px);
 }
-.store-icon svg { width: 20px; height: 20px; }
-.store-note {
-  font-size: 0.85rem;
-  color: var(--color-text-faint);
+
+/* ---------- "How it works" toggle + collapsible panel ---------- */
+.how-it-works-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 48px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-dim);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
+/* A `display` rule overrides the [hidden] attribute's UA display:none, so
+   restore it — renderApp only unhides this when an app sets howItWorksUrl. */
+.how-it-works-toggle[hidden] { display: none; }
+.how-it-works-toggle:hover { border-color: var(--color-accent-dim); color: var(--color-text); }
+.how-it-works-toggle .chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--ease-out);
+}
+.how-it-works-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+/* The collapse uses the grid 0fr→1fr technique so the panel animates to its
+   real content height with no JS measurement. */
+.how-it-works {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-top: 0;
+  padding-bottom: 0;
+  transition: grid-template-rows var(--duration-base) var(--ease-out);
+}
+.how-it-works.is-open {
+  grid-template-rows: 1fr;
+  padding-bottom: var(--space-4);
+}
+.how-it-works-inner { overflow: hidden; }
+.how-it-works-content {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-dim);
+  line-height: 1.7;
+  /* Pull back the grid-row transition's initial opacity so content doesn't
+     flash before the row expands. */
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.how-it-works.is-open .how-it-works-content { opacity: 1; }
+.how-it-works-content h1,
+.how-it-works-content h2,
+.how-it-works-content h3,
+.how-it-works-content h4 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  margin: 1.2em 0 0.5em;
+  line-height: 1.25;
+}
+.how-it-works-content h1 { font-size: 1.5rem; }
+.how-it-works-content h2 { font-size: 1.25rem; }
+.how-it-works-content h3 { font-size: 1.1rem; }
+.how-it-works-content > :first-child { margin-top: 0; }
+.how-it-works-content p { margin: 0 0 1em; }
+.how-it-works-content ul,
+.how-it-works-content ol { margin: 0 0 1em; padding-left: 1.4em; }
+.how-it-works-content li { margin: 0.3em 0; }
+.how-it-works-content a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.how-it-works-content img { max-width: 100%; height: auto; border-radius: var(--radius-md); margin: 0.5em 0; }
+.how-it-works-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+.how-it-works-content pre {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  overflow-x: auto;
+  margin: 0 0 1em;
+}
+.how-it-works-content pre code { background: none; padding: 0; }
+.how-it-works-content hr { border: none; border-top: 1px solid var(--color-border); margin: 1.2em 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .how-it-works,
+  .how-it-works-content,
+  .how-it-works-toggle .chevron { transition: none; }
+}
+
+/* ---------- Credits ---------- */
+.credits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.credit {
+  font-size: 1rem;
+  color: var(--color-text-dim);
+}
+.credit-prefix { color: var(--color-text-faint); }
+.credit-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+.credit-link:hover { color: var(--color-accent-dim); text-decoration: underline; text-underline-offset: 2px; }
+.credit-name { color: var(--color-text); font-weight: 600; }
 
 /* ---------- Hero ---------- */
 .hero {

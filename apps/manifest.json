@@ -1,5 +1,13 @@
 [
   {
+    "banner" : "\/assets\/img\/still\/hero-16x9.png",
+    "icon" : "\/assets\/img\/still\/icon.png",
+    "meta" : "iOS · Photo & Video",
+    "slug" : "still",
+    "tagline" : "Scrub any video to the exact frame and save it at full resolution — private and on-device.",
+    "title" : "Still — Frame Grabber"
+  },
+  {
     "banner" : "\/assets\/img\/editor-compressor\/hero-16x9.png",
     "icon" : "\/assets\/img\/editor-compressor\/icon.png",
     "meta" : "iOS · Photo & Video",

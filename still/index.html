@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still — Frame Grabber</title>
+  <meta name="description" content="Scrub any video or Live Photo to the exact frame and save it at full resolution — HEIF, JPEG or PNG, with the metadata you choose. On-device, private, no tracking.">
+  <meta name="theme-color" content="#0a0a0c">
+
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WHMSYCODE">
+  <meta property="og:title" content="Still — Frame Grabber">
+  <meta property="og:description" content="Scrub any video to the exact frame and save it at full resolution. On-device, private, no tracking.">
+  <meta property="og:url" content="https://whmsycode.com/still">
+  <meta property="og:image" content="https://whmsycode.com/assets/img/still/hero-16x9.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Still — Frame Grabber">
+  <meta name="twitter:description" content="Scrub any video to the exact frame and save it at full resolution. On-device, private, no tracking.">
+  <meta name="twitter:image" content="https://whmsycode.com/assets/img/still/hero-16x9.png">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="app">
+  <div class="page-card">
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="nav-brand" href="/">
+          <svg class="nav-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span data-nav-brand>WHMSYCODE</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#apps">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Apps
+          </a>
+          <a href="mailto:hello@whmsycode.com" data-support-email>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="container hero">
+        <div class="hero-copy">
+          <img class="hero-logo" id="hero-logo" alt="" width="64" height="64" hidden>
+          <p class="hero-eyebrow" id="hero-eyebrow">iOS · Photo &amp; Video</p>
+          <h1 class="hero-title">
+            <span id="hero-title-line1">Every video is</span><br>
+            <em id="hero-title-line2">a hundred photos.</em>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Scrub any video or Live Photo to the exact frame and save it as a
+            full-resolution photo — HEIF, JPEG, or PNG, with the metadata you
+            choose. All on your device.
+          </p>
+          <div class="hero-actions">
+            <div class="store-badges" id="store-badges"></div>
+            <button class="how-it-works-toggle" id="how-it-works-toggle" type="button" aria-controls="how-it-works" aria-expanded="false" hidden>
+              How it works?
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hero-media hero-media--phone">
+          <div class="hero-phone">
+            <img id="hero-phone-img" src="/assets/img/still/shot-grabber.png" alt="Still — Frame Grabber choose-frame screen" width="640" height="1386">
+          </div>
+        </div>
+      </section>
+
+      <section class="container how-it-works" id="how-it-works" aria-hidden="true">
+        <div class="how-it-works-inner">
+          <div class="how-it-works-content" id="how-it-works-content"></div>
+        </div>
+      </section>
+
+      <section class="container section-media">
+        <div class="screenshot-strip" id="screenshot-strip" data-reveal-stagger></div>
+      </section>
+
+      <section class="container section" id="features-section">
+        <h2 class="section-heading reveal">What it does</h2>
+        <div class="app-grid" id="features-grid" data-reveal-stagger>
+          <div class="app-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true"></div>
+            <h3 class="app-card-title">Frame-accurate scrubbing</h3>
+            <p class="app-card-desc">Zero-tolerance seeking lands you on the precise frame the timecode shows, with speeds down to 0.1×.</p>
+          </div>
+          <div class="app-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true"></div>
+            <h3 class="app-card-title">Full-resolution export</h3>
+            <p class="app-card-desc">Save the frame at the video's native resolution as HEIF, JPEG, or PNG — a real decoded frame, not a screenshot.</p>
+          </div>
+          <div class="app-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true"></div>
+            <h3 class="app-card-title">Private &amp; on-device</h3>
+            <p class="app-card-desc">Everything happens on your iPhone. Your videos never leave your device — no tracking, no ads.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section credits-section" id="credits-section" style="display:none">
+        <h2 class="section-heading reveal">Credits</h2>
+        <ul class="credits-list" id="credits-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-inner">
+        <p class="footer-copy" data-footer-copyright>&copy; 2026 WHMSYCODE. All rights reserved.</p>
+        <div class="footer-links">
+          <a id="app-privacy-link" href="/privacy">Privacy</a>
+          <a href="mailto:hello@whmsycode.com" data-support-email>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { renderApp } from "/assets/js/content.js";
+    import { initScrollReveal } from "/assets/js/animations.js";
+    renderApp().then(initScrollReveal);
+  </script>
+</body>
+</html>

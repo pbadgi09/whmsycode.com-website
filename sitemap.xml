@@ -6,6 +6,16 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://whmsycode.com/still</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://whmsycode.com/still/privacy</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://whmsycode.com/editor-compressor</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>

@@ -1,0 +1,44 @@
+{
+  "appStoreUrl" : "",
+  "credits" : [],
+  "eyebrow" : "iOS · Photo & Video",
+  "features" : [
+    {
+      "description" : "Zero-tolerance seeking lands you on the precise frame the timecode shows — with variable scrub speeds down to 0.1× for single-frame control.",
+      "icon" : "",
+      "title" : "Frame-accurate scrubbing"
+    },
+    {
+      "description" : "Save the frame at the video's native resolution as HEIF, JPEG, or PNG — a real decoded frame, not a screenshot.",
+      "icon" : "",
+      "title" : "Full-resolution export"
+    },
+    {
+      "description" : "Keep the original date, camera and exposure info, and location — or strip it all out. You decide, per export.",
+      "icon" : "",
+      "title" : "Your metadata, your call"
+    },
+    {
+      "description" : "Everything happens on your iPhone. Your videos never leave your device — no account, no tracking, no ads.",
+      "icon" : "",
+      "title" : "Private & on-device"
+    }
+  ],
+  "githubUrl" : "",
+  "googlePlayUrl" : "",
+  "heroImage" : "\/assets\/img\/still\/shot-grabber.png",
+  "heroTitleLine1" : "Every video is",
+  "heroTitleLine2" : "a hundred photos.",
+  "howItWorksUrl" : "",
+  "logo" : "",
+  "ogImage" : "",
+  "privacyUrl" : "\/still\/privacy",
+  "screenshots" : [
+    "\/assets\/img\/still\/shot-onboarding.png",
+    "\/assets\/img\/still\/shot-library.png",
+    "\/assets\/img\/still\/shot-grabber.png",
+    "\/assets\/img\/still\/shot-settings.png"
+  ],
+  "subtitle" : "Scrub any video or Live Photo to the exact frame and save it as a full-resolution photo — HEIF, JPEG, or PNG, with the metadata you choose. All on your device.",
+  "title" : "Still — Frame Grabber"
+}

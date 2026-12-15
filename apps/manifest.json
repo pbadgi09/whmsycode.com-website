@@ -1,5 +1,13 @@
 [
   {
+    "banner" : "\/assets\/img\/mellow\/hero-16x9.png",
+    "icon" : "\/assets\/img\/mellow\/icon.png",
+    "meta" : "iOS · Health & Lifestyle",
+    "slug" : "mellow",
+    "tagline" : "Check in with your mood once a day — a calm, private journal with a pixel cat.",
+    "title" : "Mellow — Mood Tracker"
+  },
+  {
     "banner" : "\/assets\/img\/still\/hero-16x9.png",
     "icon" : "\/assets\/img\/still\/icon.png",
     "meta" : "iOS · Photo & Video",

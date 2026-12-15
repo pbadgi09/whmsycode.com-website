@@ -1,0 +1,35 @@
+{
+  "privacy": {
+    "sections": [
+      {
+        "body": "Mellow does not collect, store, or share any personal data. Everything the app does happens on your device.",
+        "heading": "The short version"
+      },
+      {
+        "body": "The app collects no personal information. There are no analytics, no advertising networks, no tracking technologies, and no user accounts. We operate no servers that receive your data.",
+        "heading": "No data collection"
+      },
+      {
+        "body": "Your moods, notes, and streaks are saved only on your iPhone using Apple's on-device storage. This data is never uploaded to us or to any third party. If you delete the app, the data stored on your device is removed with it.",
+        "heading": "On-device storage"
+      },
+      {
+        "body": "If you turn on daily reminders, Mellow schedules local notifications on your device to nudge you to check in. These are handled entirely by iOS and are not sent through us. You can turn reminders off at any time in the app, or revoke notification permission in the iOS Settings app.",
+        "heading": "Reminders & notifications"
+      },
+      {
+        "body": "Nothing is saved without an action you take in the app. You can edit or clear your entries at any time from within Mellow's settings — including clearing older entries or deleting everything at once.",
+        "heading": "Your control"
+      },
+      {
+        "body": "The app collects no data from anyone, including children under the age of 13.",
+        "heading": "Children's privacy"
+      },
+      {
+        "body": "If this policy ever changes, the updated version will be posted on this page with a new date shown above.",
+        "heading": "Changes to this policy"
+      }
+    ],
+    "updated": "December 14, 2026"
+  }
+}

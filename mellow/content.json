@@ -1,0 +1,45 @@
+{
+  "appStoreUrl": "",
+  "credits": [],
+  "eyebrow": "iOS · Health & Lifestyle",
+  "features": [
+    {
+      "description": "Pick how today feels and log it in a tap. Toast, your pixel cat, sets the weather to match your mood.",
+      "icon": "",
+      "title": "One-tap check-in"
+    },
+    {
+      "description": "Add a short note about what made the day — a line you'll be glad you kept when you look back.",
+      "icon": "",
+      "title": "A note for the day"
+    },
+    {
+      "description": "See your moods as a week of skies and a month of colour, with an honest streak. Tap any day to revisit it.",
+      "icon": "",
+      "title": "Your week & month"
+    },
+    {
+      "description": "Everything stays on your iPhone. No account, no tracking, no ads — your moods and notes are yours alone.",
+      "icon": "",
+      "title": "Private & on-device"
+    }
+  ],
+  "githubUrl": "",
+  "googlePlayUrl": "",
+  "heroImage": "/assets/img/mellow/shot-home.png",
+  "heroTitleLine1": "How are you,",
+  "heroTitleLine2": "really?",
+  "howItWorksUrl": "",
+  "logo": "",
+  "ogImage": "",
+  "privacyUrl": "/mellow/privacy",
+  "screenshots": [
+    "/assets/img/mellow/shot-home.png",
+    "/assets/img/mellow/shot-pick.png",
+    "/assets/img/mellow/shot-note.png",
+    "/assets/img/mellow/shot-moods.png",
+    "/assets/img/mellow/shot-widget.png"
+  ],
+  "subtitle": "A calm, once-a-day mood journal. Pick how you feel, let Toast the pixel cat set the weather, and watch your week and month fill in. Private and on your device.",
+  "title": "Mellow — Mood Tracker"
+}
